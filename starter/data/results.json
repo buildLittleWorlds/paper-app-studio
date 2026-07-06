@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "condition": "A",
+    "label": "Concrete detail",
+    "example": "The recap names the west-side gym, the late free throw, and the student section chant.",
+    "primaryScore": 4.6,
+    "secondaryScore": 3.8,
+    "note": "Readers often described this version as more local."
+  },
+  {
+    "id": 2,
+    "condition": "B",
+    "label": "Generic hype",
+    "example": "The recap says the team showed heart, fought hard, and never gave up.",
+    "primaryScore": 2.4,
+    "secondaryScore": 4.2,
+    "note": "Readers called this polished but interchangeable."
+  },
+  {
+    "id": 3,
+    "condition": "A",
+    "label": "Specific audience",
+    "example": "The explanation is written for a new player choosing their first move.",
+    "primaryScore": 4.1,
+    "secondaryScore": 3.2,
+    "note": "Readers found the purpose easier to identify."
+  },
+  {
+    "id": 4,
+    "condition": "B",
+    "label": "Vague audience",
+    "example": "The explanation is written for anyone interested in the topic.",
+    "primaryScore": 2.9,
+    "secondaryScore": 3.5,
+    "note": "Readers wanted more context."
+  }
+]
+

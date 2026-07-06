@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name · Paper-App Studio</title>
+<style>
+  :root {
+    --ink: #202127;
+    --muted: #666b75;
+    --paper: #fcfbf7;
+    --card: #ffffff;
+    --line: #dedbd2;
+    --accent: #2f6f5e;
+    --accent-soft: #e7f1ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+    font-size: 1.05rem;
+  }
+  main { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  h1 { margin: 0 0 .4rem; font-size: 2rem; line-height: 1.2; }
+  h2 { margin: 2.2rem 0 .8rem; border-top: 1px solid var(--line); padding-top: 1.4rem; font-size: 1.25rem; }
+  .kicker { font-family: system-ui, sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .lede { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: .9rem 1.1rem; margin: 1.4rem 0; }
+  .rep { display: block; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.15rem; text-decoration: none; color: inherit; margin: .8rem 0; }
+  .rep:hover { background: var(--accent-soft); }
+  .rep strong { display: block; font-family: system-ui, sans-serif; }
+  .rep span { display: block; color: var(--muted); font-size: .94rem; }
+  .soon { border: 1px dashed var(--line); border-radius: 8px; padding: .9rem 1rem; color: var(--muted); font-family: system-ui, sans-serif; }
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">AI + Research Level 2</div>
+  <h1>Your Name · Paper-App Studio</h1>
+
+  <div class="lede">
+    I am building one experimental paper-app each session. Each paper-app is a small argument with evidence and something the reader can do.
+  </div>
+
+  <p>Replace this sentence with two or three topics you might want to investigate this summer: games, music, sports, fashion, AI writing, design, local questions, education, or something stranger.</p>
+
+  <h2>Reps</h2>
+  <a class="rep" href="session-01/">
+    <strong>Session 1 · Guess the Default</strong>
+    <span>Prediction before reveal: what does an AI model keep returning to?</span>
+  </a>
+  <div class="soon">Sessions 2-8 will become new paper-app reps. Sessions 9-12 will grow your strongest rep into the final artifact.</div>
+
+  <footer>Public portfolio for the Paper-App Studio. No API keys or private data belong here.</footer>
+</main>
+</body>
+</html>

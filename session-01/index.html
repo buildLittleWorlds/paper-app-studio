@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 1 · Guess the Default</title>
+<style>
+  :root {
+    --ink: #202127;
+    --muted: #666b75;
+    --paper: #fcfbf7;
+    --card: #ffffff;
+    --line: #dedbd2;
+    --accent: #2f6f5e;
+    --accent-soft: #e7f1ee;
+    --bar: #cfe3dd;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.65; font-size: 1.05rem; }
+  main { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  h1 { margin: 0 0 .4rem; font-size: 2rem; line-height: 1.2; }
+  h2 { margin: 2.2rem 0 .8rem; border-top: 1px solid var(--line); padding-top: 1.4rem; font-size: 1.25rem; }
+  button { font-family: system-ui, sans-serif; cursor: pointer; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); border-radius: 999px; padding: .45rem .85rem; }
+  button:hover:not(:disabled) { background: var(--accent-soft); }
+  button:disabled { opacity: .5; cursor: default; }
+  .kicker { font-family: system-ui, sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .lede { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: .9rem 1.1rem; margin: 1.4rem 0; }
+  .note { color: var(--muted); font-family: system-ui, sans-serif; font-size: .9rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1rem; }
+  .chips button.picked { background: var(--accent); color: #fff; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; margin: 1rem 0; }
+  .bar-row { display: grid; grid-template-columns: 11rem 1fr 3rem; gap: .6rem; align-items: center; margin: .35rem 0; font-family: system-ui, sans-serif; font-size: .88rem; cursor: pointer; }
+  .label { text-align: right; }
+  .bar-track { background: #f0ede5; border-radius: 4px; height: 1rem; overflow: hidden; }
+  .bar-fill { background: var(--bar); height: 100%; }
+  .bar-row.active .bar-fill { background: var(--accent); }
+  .cards { display: grid; gap: .7rem; margin-top: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 6px; padding: .8rem 1rem; }
+  .card .rn { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .card.hit { border-left-color: var(--accent); background: #fbfdfc; }
+  .card.dim { opacity: .35; }
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Session 1 · Prediction before reveal</div>
+  <h1>Guess the Default</h1>
+
+  <div class="lede">
+    <strong>Claim.</strong> When I ask an AI model for a beautiful video game level, it keeps returning to the same adventure-game prototype.
+  </div>
+
+  <p><strong>Method.</strong> I asked the same prompt three times and counted which features repeated. Replace this with your own prompt, outputs, and feature tally.</p>
+  <p><strong>Limitation.</strong> Three runs is a tiny hint, not proof. A different model, prompt, or domain might produce a different default.</p>
+
+  <h2>Predict</h2>
+  <p>Before you reveal the tally, pick the three features you expect to appear most often.</p>
+  <div class="chips" id="chips"></div>
+  <button id="reveal" disabled>Pick 3 to reveal</button>
+
+  <div class="panel" id="result" hidden>
+    <p id="score"></p>
+    <div id="bars"></div>
+    <p class="note">Click a bar to highlight the outputs with that feature.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+
+  <h2>What I Noticed</h2>
+  <p>The model's idea of "beautiful" leaned toward exploration: ruins, soft light, paths, water, and a secret. That is useful if I want a familiar fantasy prototype, but it also shows what I may need to escape next time.</p>
+
+  <footer><a href="../">Back to portfolio</a> · Data: <code>data/outputs.json</code></footer>
+</main>
+
+<script>
+(async function () {
+  const data = await fetch("data/outputs.json", { cache: "no-store" }).then(r => r.json());
+  const counts = {};
+  data.features.forEach(feature => counts[feature] = 0);
+  data.outputs.forEach(output => output.features.forEach(feature => {
+    if (feature in counts) counts[feature] += 1;
+  }));
+  const ranked = data.features.slice().sort((a, b) => counts[b] - counts[a]);
+  const top = new Set(ranked.slice(0, 3));
+  const picked = new Set();
+  const chips = document.getElementById("chips");
+  const reveal = document.getElementById("reveal");
+
+  data.features.forEach(feature => {
+    const button = document.createElement("button");
+    button.textContent = feature;
+    button.addEventListener("click", () => {
+      if (picked.has(feature)) {
+        picked.delete(feature);
+        button.classList.remove("picked");
+      } else if (picked.size < 3) {
+        picked.add(feature);
+        button.classList.add("picked");
+      }
+      reveal.disabled = picked.size !== 3;
+    });
+    chips.appendChild(button);
+  });
+
+  reveal.addEventListener("click", () => {
+    reveal.disabled = true;
+    chips.querySelectorAll("button").forEach(button => button.disabled = true);
+    document.getElementById("result").hidden = false;
+    const hits = [...picked].filter(feature => top.has(feature)).length;
+    document.getElementById("score").textContent = hits + " of your 3 picks were in the top 3 repeated features.";
+
+    const bars = document.getElementById("bars");
+    ranked.forEach(feature => {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = '<span class="label">' + feature + '</span><span class="bar-track"><span class="bar-fill" style="width:' + (counts[feature] / data.outputs.length * 100) + '%"></span></span><span>' + counts[feature] + '/' + data.outputs.length + '</span>';
+      row.addEventListener("click", () => {
+        const on = !row.classList.contains("active");
+        bars.querySelectorAll(".bar-row").forEach(other => other.classList.remove("active"));
+        document.querySelectorAll(".card").forEach(card => card.classList.remove("hit", "dim"));
+        if (on) {
+          row.classList.add("active");
+          document.querySelectorAll(".card").forEach(card => {
+            if (card.dataset.features.split("|").includes(feature)) card.classList.add("hit");
+            else card.classList.add("dim");
+          });
+        }
+      });
+      bars.appendChild(row);
+    });
+
+    const cards = document.getElementById("cards");
+    data.outputs.forEach(output => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.features = output.features.join("|");
+      card.innerHTML = '<div class="rn">Run ' + output.run + '</div>' + output.text;
+      cards.appendChild(card);
+    });
+  });
+})();
+</script>
+</body>
+</html>

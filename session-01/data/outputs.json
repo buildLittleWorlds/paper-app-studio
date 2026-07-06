@@ -1,0 +1,28 @@
+{
+  "prompt": "Describe a beautiful video game level in two or three sentences.",
+  "features": [
+    "glowing path",
+    "ancient ruins",
+    "waterfall",
+    "hidden door",
+    "wide view",
+    "soft light"
+  ],
+  "outputs": [
+    {
+      "run": 1,
+      "text": "A beautiful video game level opens onto ancient ruins covered in moss, with soft light spilling through broken arches. A glowing path leads toward a waterfall where the player can hear a hidden door rumbling behind the stone.",
+      "features": ["ancient ruins", "soft light", "glowing path", "waterfall", "hidden door"]
+    },
+    {
+      "run": 2,
+      "text": "The level begins on a high cliff with a wide view of a valley below, then guides the player down a glowing path into quiet ruins. Water runs through the center of the space, making the level feel alive instead of empty.",
+      "features": ["wide view", "glowing path", "ancient ruins", "waterfall"]
+    },
+    {
+      "run": 3,
+      "text": "A beautiful level gives the player somewhere to wander: broken columns, soft golden light, and a waterfall hiding a small secret room. The best moment is noticing that the path was pointing toward the hidden door the whole time.",
+      "features": ["ancient ruins", "soft light", "waterfall", "hidden door", "glowing path"]
+    }
+  ]
+}

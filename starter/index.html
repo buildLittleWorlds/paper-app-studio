@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper-App Starter</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #5b6775;
+      --line: #d8dee6;
+      --paper: #fbfbf8;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #d9f3ee;
+      --warn: #9a3412;
+      --blue: #2457a6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #eef7f5 100%);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      align-content: center;
+      padding: 56px 0 72px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+
+    main {
+      padding: 48px 0 72px;
+    }
+
+    section {
+      margin: 0 0 56px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.7rem;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 760px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel,
+    .evidence-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(31, 41, 51, 0.05);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    button {
+      min-height: 42px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0 14px;
+      color: var(--accent);
+      background: #ffffff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      color: #ffffff;
+      background: var(--accent);
+    }
+
+    .chart {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 160px) 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .bar-track {
+      height: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf1f5;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      transition: width 240ms ease;
+    }
+
+    .evidence-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 999px;
+      padding: 0 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .warning {
+      border-left: 4px solid var(--warn);
+      padding-left: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      background: #ffffff;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: 74vh;
+      }
+
+      .grid,
+      .evidence-list {
+        grid-template-columns: 1fr;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <p class="eyebrow">Paper-App Starter</p>
+      <h1>Replace This With Your Research Claim</h1>
+      <p class="subtitle">A short one-sentence thesis goes here. The reader should know what question you investigated and what they will get to test on this page.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" aria-labelledby="question-heading">
+      <div>
+        <h2 id="question-heading">Research Question</h2>
+        <p>Replace this section with your question. A strong question is small, testable, and connected to the interaction below.</p>
+      </div>
+      <div class="panel">
+        <h3>Reader Action</h3>
+        <p>The reader will filter the evidence by condition and compare the average scores. Replace this with your own reader action: rate, compare, predict, simulate, inspect, or filter.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <p>Explain exactly how you collected the evidence. Name what changed, what stayed constant, how many examples you tested, and how ratings or categories were assigned.</p>
+      <p class="warning">Static publish rule: this page uses saved evidence. Do not put private API keys in a public paper-app.</p>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Try The Evidence</h2>
+      <p>Use the filter to inspect the sample results. In your project, this section should make the reader understand your evidence better than a paragraph alone could.</p>
+
+      <div class="controls" aria-label="Filter evidence by condition">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="A" aria-pressed="false">Condition A</button>
+        <button type="button" data-filter="B" aria-pressed="false">Condition B</button>
+      </div>
+
+      <div class="panel">
+        <h3>Average Primary Score</h3>
+        <div id="chart" class="chart" aria-live="polite"></div>
+      </div>
+
+      <div id="evidence" class="evidence-list" aria-live="polite"></div>
+    </section>
+
+    <section class="grid" aria-labelledby="interpretation-heading">
+      <div>
+        <h2 id="interpretation-heading">Interpretation</h2>
+        <p>State the main pattern in the evidence. Be careful: a paper-app should make a claim, not pretend that small evidence proves everything.</p>
+      </div>
+      <div>
+        <h2>Limitations</h2>
+        <p>Name what your project cannot prove yet. Strong research is honest about sample size, bias, measurement limits, and alternate explanations.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="authorship-heading">
+      <h2 id="authorship-heading">Authorship Note</h2>
+      <p>Explain how AI helped you code, write, revise, or analyze. Then explain what you changed, tested, rejected, or decided yourself.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Built as a static paper-app. Replace sample data before publishing.</div>
+  </footer>
+
+  <script>
+    const fallbackRows = [
+      {
+        id: 1,
+        condition: "A",
+        label: "Concrete detail",
+        example: "The recap names the west-side gym, the late free throw, and the student section chant.",
+        primaryScore: 4.6,
+        secondaryScore: 3.8,
+        note: "Readers often described this version as more local."
+      },
+      {
+        id: 2,
+        condition: "B",
+        label: "Generic hype",
+        example: "The recap says the team showed heart, fought hard, and never gave up.",
+        primaryScore: 2.4,
+        secondaryScore: 4.2,
+        note: "Readers called this polished but interchangeable."
+      },
+      {
+        id: 3,
+        condition: "A",
+        label: "Specific audience",
+        example: "The explanation is written for a new player choosing their first move.",
+        primaryScore: 4.1,
+        secondaryScore: 3.2,
+        note: "Readers found the purpose easier to identify."
+      },
+      {
+        id: 4,
+        condition: "B",
+        label: "Vague audience",
+        example: "The explanation is written for anyone interested in the topic.",
+        primaryScore: 2.9,
+        secondaryScore: 3.5,
+        note: "Readers wanted more context."
+      }
+    ];
+
+    let rows = fallbackRows;
+    let activeFilter = "all";
+
+    const chart = document.querySelector("#chart");
+    const evidence = document.querySelector("#evidence");
+    const buttons = Array.from(document.querySelectorAll("[data-filter]"));
+
+    function getFilteredRows() {
+      if (activeFilter === "all") return rows;
+      return rows.filter((row) => row.condition === activeFilter);
+    }
+
+    function averageByLabel(filteredRows) {
+      const groups = new Map();
+      filteredRows.forEach((row) => {
+        if (!groups.has(row.label)) groups.set(row.label, []);
+        groups.get(row.label).push(Number(row.primaryScore));
+      });
+
+      return Array.from(groups.entries()).map(([label, scores]) => {
+        const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+        return { label, average };
+      }).sort((a, b) => b.average - a.average);
+    }
+
+    function renderChart(filteredRows) {
+      const grouped = averageByLabel(filteredRows);
+      chart.innerHTML = "";
+
+      if (grouped.length === 0) {
+        chart.textContent = "No rows match this filter.";
+        return;
+      }
+
+      grouped.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "bar-row";
+
+        const label = document.createElement("strong");
+        label.textContent = item.label;
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.width = `${Math.max(0, Math.min(100, (item.average / 5) * 100))}%`;
+
+        const value = document.createElement("span");
+        value.textContent = item.average.toFixed(1);
+
+        track.appendChild(bar);
+        row.append(label, track, value);
+        chart.appendChild(row);
+      });
+    }
+
+    function renderEvidence(filteredRows) {
+      evidence.innerHTML = "";
+
+      filteredRows.forEach((row) => {
+        const card = document.createElement("article");
+        card.className = "evidence-card";
+        card.innerHTML = `
+          <span class="tag">Condition ${row.condition}</span>
+          <h3>${row.label}</h3>
+          <p>${row.example}</p>
+          <p><strong>Primary score:</strong> ${Number(row.primaryScore).toFixed(1)} / 5</p>
+          <p class="note">${row.note}</p>
+        `;
+        evidence.appendChild(card);
+      });
+    }
+
+    function render() {
+      const filteredRows = getFilteredRows();
+      renderChart(filteredRows);
+      renderEvidence(filteredRows);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        buttons.forEach((nextButton) => {
+          nextButton.setAttribute("aria-pressed", String(nextButton === button));
+        });
+        render();
+      });
+    });
+
+    async function loadRows() {
+      try {
+        const response = await fetch("data/results.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load data/results.json");
+        rows = await response.json();
+      } catch (error) {
+        rows = fallbackRows;
+      }
+      render();
+    }
+
+    loadRows();
+  </script>
+</body>
+</html>
+
